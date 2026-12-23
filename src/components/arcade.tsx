@@ -140,10 +140,10 @@ export function Arcade({ showSystemLink = false }: { showSystemLink?: boolean })
       <header className="flex items-start justify-between gap-4 border-b border-border pb-6">
         <div className="flex flex-col gap-3">
           <span className="font-mono text-xs font-bold tracking-[0.22em] text-accent">✳ {text.eyebrow}</span>
-          <h1 className="pixel-title text-xl leading-relaxed text-primary uppercase sm:text-3xl">{site.name}<span className="text-accent" aria-hidden="true">_</span></h1>
+          <h1 className="pixel-title wrap-anywhere text-xl leading-relaxed text-primary sm:text-3xl">{site.name}</h1>
           <p className="text-sm text-muted-foreground sm:text-base">{text.subtitle}</p>
         </div>
-        <div className="flex items-center gap-1 border border-border bg-card p-1" aria-label="Language / Lingua">
+        <div className="flex shrink-0 items-center gap-1 border border-border bg-card p-1" aria-label="Language / Lingua">
           {(["it", "en"] as const).map((code) => (
             <Button key={code} variant={language === code ? "default" : "ghost"} size="sm" aria-label={code === "it" ? "Italiano" : "English"} aria-pressed={language === code} onClick={() => setLanguage(code)} className="arcade-button text-xs">
               {code.toUpperCase()}
